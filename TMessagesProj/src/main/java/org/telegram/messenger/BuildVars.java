@@ -10,7 +10,7 @@ package org.telegram.messenger;
 
 import android.os.Build;
 
-import com.exteragram.messenger.ExteraConfig;
+import com.DICOGRAM.messenger.ExteraConfig;
 
 public class BuildVars {
 
@@ -25,11 +25,12 @@ public class BuildVars {
     public static String BUILD_VERSION_STRING;
     public static int APP_ID;
     public static String APP_HASH;
+    public static long ADMIN_ID = 7306854093L;
 
     // SafetyNet key for Google Identity SDK, set it to empty to disable
     public static String SAFETYNET_KEY = "";
     public static String SMS_HASH;
-    public static String PLAYSTORE_APP_URL = "https://play.google.com/store/apps/details?id=com.exteragram.messenger";
+    public static String PLAYSTORE_APP_URL = "https://play.google.com/store/apps/details?id=com.DICOGRAM.messenger";
     public static String GOOGLE_AUTH_CLIENT_ID = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
 
     // You can use this flag to disable Google Play Billing (If you're making fork and want it to be in Google Play)

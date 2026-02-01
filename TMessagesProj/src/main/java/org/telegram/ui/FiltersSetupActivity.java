@@ -62,8 +62,8 @@ import org.telegram.ui.Components.UndoView;
 
 import java.util.ArrayList;
 
-import com.exteragram.messenger.ExteraConfig;
-import com.exteragram.messenger.utils.FolderIcons;
+import com.DICOGRAM.messenger.ExteraConfig;
+import com.DICOGRAM.messenger.utils.FolderIcons;
 
 public class FiltersSetupActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

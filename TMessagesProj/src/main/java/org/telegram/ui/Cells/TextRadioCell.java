@@ -27,7 +27,7 @@ import org.telegram.ui.Components.RadioButton;
 
 import java.util.ArrayList;
 
-import com.exteragram.messenger.ExteraConfig;
+import com.DICOGRAM.messenger.ExteraConfig;
 
 public class TextRadioCell extends FrameLayout {
 

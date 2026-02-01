@@ -113,10 +113,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
-import com.exteragram.messenger.ExteraConfig;
-import com.exteragram.messenger.components.TranslateBeforeSendWrapper;
-import com.exteragram.messenger.utils.CanvasUtils;
-import com.exteragram.messenger.utils.TranslatorUtils;
+import com.DICOGRAM.messenger.ExteraConfig;
+import com.DICOGRAM.messenger.components.TranslateBeforeSendWrapper;
+import com.DICOGRAM.messenger.utils.CanvasUtils;
+import com.DICOGRAM.messenger.utils.TranslatorUtils;
 
 public class ShareAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 

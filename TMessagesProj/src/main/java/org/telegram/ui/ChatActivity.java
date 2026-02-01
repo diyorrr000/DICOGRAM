@@ -108,12 +108,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
-import com.exteragram.messenger.ExteraConfig;
-import com.exteragram.messenger.components.MessageDetailsPopupWrapper;
-import com.exteragram.messenger.utils.ChatUtils;
-import com.exteragram.messenger.utils.SystemUtils;
-import com.exteragram.messenger.boost.BoostController;
-import com.exteragram.messenger.boost.encryption.EncryptionHelper;
+import com.DICOGRAM.messenger.ExteraConfig;
+import com.DICOGRAM.messenger.components.MessageDetailsPopupWrapper;
+import com.DICOGRAM.messenger.utils.ChatUtils;
+import com.DICOGRAM.messenger.utils.SystemUtils;
+import com.DICOGRAM.messenger.boost.BoostController;
+import com.DICOGRAM.messenger.boost.encryption.EncryptionHelper;
 import com.google.android.exoplayer2.ui.AspectRatioFrameLayout;
 import com.google.zxing.common.detector.MathUtils;
 

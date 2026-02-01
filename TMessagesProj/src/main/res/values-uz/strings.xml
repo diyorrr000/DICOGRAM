@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GhostMode">Yashirin rejim</string>
+    <string name="GhostModeInfo">Sizning onlayn holatingiz va o\'qilganlik haqidagi belgilarni yashiradi.</string>
+    <string name="AntiDelete">O\'chirilganlarni saqlash</string>
+    <string name="AntiDeleteInfo">Boshqalar o\'chirib yuborgan xabarlarni saqlab qoladi.</string>
+    <string name="AdminChannel">Admin Kanali</string>
+    <string name="AuthorCredit">Yaratuvchi: Shonazarov Diyorbek</string>
+</resources>

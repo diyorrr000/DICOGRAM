@@ -59,15 +59,15 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.exteragram.messenger.ExteraConfig;
-import com.exteragram.messenger.camera.BaseCameraView;
-import com.exteragram.messenger.camera.CameraXController;
-import com.exteragram.messenger.camera.CameraXUtils;
-import com.exteragram.messenger.camera.CameraXView;
-import com.exteragram.messenger.camera.EffectSelector;
-import com.exteragram.messenger.camera.LockAnimationView;
-import com.exteragram.messenger.camera.SlideControlView;
-import com.exteragram.messenger.utils.SystemUtils;
+import com.DICOGRAM.messenger.ExteraConfig;
+import com.DICOGRAM.messenger.camera.BaseCameraView;
+import com.DICOGRAM.messenger.camera.CameraXController;
+import com.DICOGRAM.messenger.camera.CameraXUtils;
+import com.DICOGRAM.messenger.camera.CameraXView;
+import com.DICOGRAM.messenger.camera.EffectSelector;
+import com.DICOGRAM.messenger.camera.LockAnimationView;
+import com.DICOGRAM.messenger.camera.SlideControlView;
+import com.DICOGRAM.messenger.utils.SystemUtils;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;

@@ -104,6 +104,11 @@ public class DataSettingsActivity extends BaseFragment {
     private int saveToGalleryChannelsRow;
     private int saveToGalleryGroupsRow;
     private int saveToGalleryDividerRow;
+    private int ghostModeRow;
+    private int antiDeleteRow;
+    private int creditSectionRow;
+    private int adminChannelRow;
+    private int authorCreditRow;
 
     private int rowCount;
 
@@ -140,11 +145,11 @@ public class DataSettingsActivity extends BaseFragment {
         wifiRow = rowCount++;
         roamingRow = rowCount++;
         DownloadController dc = getDownloadController();
-        boolean isDefault = !(
-            !dc.lowPreset.equals(dc.getCurrentRoamingPreset()) || dc.lowPreset.isEnabled() != dc.roamingPreset.enabled ||
-            !dc.mediumPreset.equals(dc.getCurrentMobilePreset()) || dc.mediumPreset.isEnabled() != dc.mobilePreset.enabled ||
-            !dc.highPreset.equals(dc.getCurrentWiFiPreset()) || dc.highPreset.isEnabled() != dc.wifiPreset.enabled
-        );
+        boolean isDefault = !(!dc.lowPreset.equals(dc.getCurrentRoamingPreset())
+                || dc.lowPreset.isEnabled() != dc.roamingPreset.enabled ||
+                !dc.mediumPreset.equals(dc.getCurrentMobilePreset())
+                || dc.mediumPreset.isEnabled() != dc.mobilePreset.enabled ||
+                !dc.highPreset.equals(dc.getCurrentWiFiPreset()) || dc.highPreset.isEnabled() != dc.wifiPreset.enabled);
         int wasResetDownloadRow = resetDownloadRow;
         resetDownloadRow = isDefault ? -1 : rowCount++;
         if (listAdapter != null && !fullNotify) {
@@ -166,10 +171,10 @@ public class DataSettingsActivity extends BaseFragment {
         saveToGalleryChannelsRow = rowCount++;
         saveToGalleryDividerRow = rowCount++;
 
-//        autoplayHeaderRow = rowCount++;
-//        autoplayGifsRow = rowCount++;
-//        autoplayVideoRow = rowCount++;
-//        autoplaySectionRow = rowCount++;
+        // autoplayHeaderRow = rowCount++;
+        // autoplayGifsRow = rowCount++;
+        // autoplayVideoRow = rowCount++;
+        // autoplaySectionRow = rowCount++;
         streamSectionRow = rowCount++;
         enableStreamRow = rowCount++;
         if (BuildVars.DEBUG_VERSION) {
@@ -181,16 +186,22 @@ public class DataSettingsActivity extends BaseFragment {
         }
         enableAllStreamInfoRow = rowCount++;
 
-        enableCacheStreamRow = -1;//rowCount++;
+        enableCacheStreamRow = -1;// rowCount++;
         callsSectionRow = rowCount++;
         useLessDataForCallsRow = rowCount++;
-//        quickRepliesRow = rowCount++;
+        // quickRepliesRow = rowCount++;
         callsSection2Row = rowCount++;
         proxySectionRow = rowCount++;
         proxyRow = rowCount++;
         proxySection2Row = rowCount++;
         clearDraftsRow = rowCount++;
         clearDraftsSectionRow = rowCount++;
+
+        creditSectionRow = rowCount++;
+        ghostModeRow = rowCount++;
+        antiDeleteRow = rowCount++;
+        adminChannelRow = rowCount++;
+        authorCreditRow = rowCount++;
 
         if (listAdapter != null && fullNotify) {
             listAdapter.notifyDataSetChanged();
@@ -285,11 +296,14 @@ public class DataSettingsActivity extends BaseFragment {
             }
         };
         listView.setVerticalScrollBarEnabled(false);
-        listView.setLayoutManager(layoutManager = new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
-        frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
+        listView.setLayoutManager(
+                layoutManager = new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
+        frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT,
+                Gravity.TOP | Gravity.LEFT));
         listView.setAdapter(listAdapter);
         listView.setOnItemClickListener((view, position, x, y) -> {
-            if (position == saveToGalleryGroupsRow || position == saveToGalleryChannelsRow || position == saveToGalleryPeerRow) {
+            if (position == saveToGalleryGroupsRow || position == saveToGalleryChannelsRow
+                    || position == saveToGalleryPeerRow) {
                 int flag;
                 if (position == saveToGalleryGroupsRow) {
                     flag = SharedConfig.SAVE_TO_GALLERY_FLAG_GROUP;
@@ -298,7 +312,8 @@ public class DataSettingsActivity extends BaseFragment {
                 } else {
                     flag = SharedConfig.SAVE_TO_GALLERY_FLAG_PEER;
                 }
-                if (LocaleController.isRTL && x <= AndroidUtilities.dp(76) || !LocaleController.isRTL && x >= view.getMeasuredWidth() - AndroidUtilities.dp(76)) {
+                if (LocaleController.isRTL && x <= AndroidUtilities.dp(76)
+                        || !LocaleController.isRTL && x >= view.getMeasuredWidth() - AndroidUtilities.dp(76)) {
                     SaveToGallerySettingsHelper.getSettings(flag).toggle();
                     AndroidUtilities.updateVisibleRows(listView);
                 } else {
@@ -308,7 +323,8 @@ public class DataSettingsActivity extends BaseFragment {
                 }
 
             } else if (position == mobileRow || position == roamingRow || position == wifiRow) {
-                if (LocaleController.isRTL && x <= AndroidUtilities.dp(76) || !LocaleController.isRTL && x >= view.getMeasuredWidth() - AndroidUtilities.dp(76)) {
+                if (LocaleController.isRTL && x <= AndroidUtilities.dp(76)
+                        || !LocaleController.isRTL && x >= view.getMeasuredWidth() - AndroidUtilities.dp(76)) {
                     boolean wasEnabled = listAdapter.isRowEnabled(resetDownloadRow);
 
                     NotificationsCheckCell cell = (NotificationsCheckCell) view;
@@ -372,8 +388,10 @@ public class DataSettingsActivity extends BaseFragment {
                     return;
                 }
                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(LocaleController.getString("ResetAutomaticMediaDownloadAlertTitle", R.string.ResetAutomaticMediaDownloadAlertTitle));
-                builder.setMessage(LocaleController.getString("ResetAutomaticMediaDownloadAlert", R.string.ResetAutomaticMediaDownloadAlert));
+                builder.setTitle(LocaleController.getString("ResetAutomaticMediaDownloadAlertTitle",
+                        R.string.ResetAutomaticMediaDownloadAlertTitle));
+                builder.setMessage(LocaleController.getString("ResetAutomaticMediaDownloadAlert",
+                        R.string.ResetAutomaticMediaDownloadAlert));
                 builder.setPositiveButton(LocaleController.getString("Reset", R.string.Reset), (dialogInterface, i) -> {
                     DownloadController.Preset preset;
                     DownloadController.Preset defaultPreset;
@@ -396,9 +414,12 @@ public class DataSettingsActivity extends BaseFragment {
                         }
                         preset.set(defaultPreset);
                         preset.enabled = defaultPreset.isEnabled();
-                        editor.putInt("currentMobilePreset", DownloadController.getInstance(currentAccount).currentMobilePreset = 3);
-                        editor.putInt("currentWifiPreset", DownloadController.getInstance(currentAccount).currentWifiPreset = 3);
-                        editor.putInt("currentRoamingPreset", DownloadController.getInstance(currentAccount).currentRoamingPreset = 3);
+                        editor.putInt("currentMobilePreset",
+                                DownloadController.getInstance(currentAccount).currentMobilePreset = 3);
+                        editor.putInt("currentWifiPreset",
+                                DownloadController.getInstance(currentAccount).currentWifiPreset = 3);
+                        editor.putInt("currentRoamingPreset",
+                                DownloadController.getInstance(currentAccount).currentRoamingPreset = 3);
                         editor.putString(key, preset.toString());
                     }
                     editor.apply();
@@ -435,12 +456,13 @@ public class DataSettingsActivity extends BaseFragment {
                         selected = 3;
                         break;
                 }
-                Dialog dlg = AlertsCreator.createSingleChoiceDialog(getParentActivity(), new String[]{
-                                LocaleController.getString("UseLessDataNever", R.string.UseLessDataNever),
-                                LocaleController.getString("UseLessDataOnRoaming", R.string.UseLessDataOnRoaming),
-                                LocaleController.getString("UseLessDataOnMobile", R.string.UseLessDataOnMobile),
-                                LocaleController.getString("UseLessDataAlways", R.string.UseLessDataAlways)},
-                        LocaleController.getString("VoipUseLessData", R.string.VoipUseLessData), selected, (dialog, which) -> {
+                Dialog dlg = AlertsCreator.createSingleChoiceDialog(getParentActivity(), new String[] {
+                        LocaleController.getString("UseLessDataNever", R.string.UseLessDataNever),
+                        LocaleController.getString("UseLessDataOnRoaming", R.string.UseLessDataOnRoaming),
+                        LocaleController.getString("UseLessDataOnMobile", R.string.UseLessDataOnMobile),
+                        LocaleController.getString("UseLessDataAlways", R.string.UseLessDataAlways) },
+                        LocaleController.getString("VoipUseLessData", R.string.VoipUseLessData), selected,
+                        (dialog, which) -> {
                             int val = -1;
                             switch (which) {
                                 case 0:
@@ -488,8 +510,11 @@ public class DataSettingsActivity extends BaseFragment {
 
                 boolean fullString = true;
                 try {
-                    fullString = storageDirs.size() != 2 || storageDirs.get(0).getAbsolutePath().contains("/storage/emulated/") == storageDirs.get(1).getAbsolutePath().contains("/storage/emulated/");
-                } catch (Exception ignore) {}
+                    fullString = storageDirs.size() != 2
+                            || storageDirs.get(0).getAbsolutePath().contains("/storage/emulated/") == storageDirs.get(1)
+                                    .getAbsolutePath().contains("/storage/emulated/");
+                } catch (Exception ignore) {
+                }
 
                 for (int a = 0, N = storageDirs.size(); a < N; a++) {
                     File file = storageDirs.get(a);
@@ -500,19 +525,25 @@ public class DataSettingsActivity extends BaseFragment {
                     String description;
                     boolean isInternal = storageDir.contains("/storage/emulated/");
                     if (fullString && !isInternal) {
-                        description = LocaleController.formatString("StoragePathFreeValueExternal", R.string.StoragePathFreeValueExternal, AndroidUtilities.formatFileSize(file.getFreeSpace()), storageDir);
+                        description = LocaleController.formatString("StoragePathFreeValueExternal",
+                                R.string.StoragePathFreeValueExternal,
+                                AndroidUtilities.formatFileSize(file.getFreeSpace()), storageDir);
                     } else {
                         if (isInternal) {
-                            description = LocaleController.formatString("StoragePathFreeInternal", R.string.StoragePathFreeInternal, AndroidUtilities.formatFileSize(file.getFreeSpace()));
+                            description = LocaleController.formatString("StoragePathFreeInternal",
+                                    R.string.StoragePathFreeInternal,
+                                    AndroidUtilities.formatFileSize(file.getFreeSpace()));
                         } else {
-                            description = LocaleController.formatString("StoragePathFreeExternal", R.string.StoragePathFreeExternal, AndroidUtilities.formatFileSize(file.getFreeSpace()));
+                            description = LocaleController.formatString("StoragePathFreeExternal",
+                                    R.string.StoragePathFreeExternal,
+                                    AndroidUtilities.formatFileSize(file.getFreeSpace()));
                         }
                     }
 
                     cell.setValue(
-                            isInternal ? LocaleController.getString("InternalStorage", R.string.InternalStorage) : LocaleController.getString("SdCard", R.string.SdCard),
-                            description
-                    );
+                            isInternal ? LocaleController.getString("InternalStorage", R.string.InternalStorage)
+                                    : LocaleController.getString("SdCard", R.string.SdCard),
+                            description);
                     cell.setLanguageSelected(storageDir.startsWith(dir), false);
                     cell.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_dialogButtonSelector), 2));
                     linearLayout.addView(cell);
@@ -520,15 +551,17 @@ public class DataSettingsActivity extends BaseFragment {
                         if (!TextUtils.equals(SharedConfig.storageCacheDir, storageDir)) {
                             if (!isInternal) {
                                 AlertDialog.Builder confirAlert = new AlertDialog.Builder(getContext());
-                                confirAlert.setTitle(LocaleController.getString("DecreaseSpeed", R.string.DecreaseSpeed));
+                                confirAlert
+                                        .setTitle(LocaleController.getString("DecreaseSpeed", R.string.DecreaseSpeed));
                                 confirAlert.setMessage(LocaleController.getString("SdCardAlert", R.string.SdCardAlert));
-                                confirAlert.setPositiveButton(LocaleController.getString("Proceed", R.string.Proceed), new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface dialog, int which) {
-                                       setStorageDirectory(storageDir);
-                                       builder.getDismissRunnable().run();
-                                    }
-                                });
+                                confirAlert.setPositiveButton(LocaleController.getString("Proceed", R.string.Proceed),
+                                        new DialogInterface.OnClickListener() {
+                                            @Override
+                                            public void onClick(DialogInterface dialog, int which) {
+                                                setStorageDirectory(storageDir);
+                                                builder.getDismissRunnable().run();
+                                            }
+                                        });
                                 confirAlert.setNegativeButton(LocaleController.getString("Back", R.string.Back), null);
                                 confirAlert.show();
                             } else {
@@ -573,12 +606,15 @@ public class DataSettingsActivity extends BaseFragment {
                 }
             } else if (position == clearDraftsRow) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(LocaleController.getString("AreYouSureClearDraftsTitle", R.string.AreYouSureClearDraftsTitle));
+                builder.setTitle(
+                        LocaleController.getString("AreYouSureClearDraftsTitle", R.string.AreYouSureClearDraftsTitle));
                 builder.setMessage(LocaleController.getString("AreYouSureClearDrafts", R.string.AreYouSureClearDrafts));
-                builder.setPositiveButton(LocaleController.getString("Delete", R.string.Delete), (dialogInterface, i) -> {
-                    TLRPC.TL_messages_clearAllDrafts req = new TLRPC.TL_messages_clearAllDrafts();
-                    getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> getMediaDataController().clearAllDrafts(true)));
-                });
+                builder.setPositiveButton(LocaleController.getString("Delete", R.string.Delete),
+                        (dialogInterface, i) -> {
+                            TLRPC.TL_messages_clearAllDrafts req = new TLRPC.TL_messages_clearAllDrafts();
+                            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities
+                                    .runOnUIThread(() -> getMediaDataController().clearAllDrafts(true)));
+                        });
                 builder.setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null);
                 AlertDialog alertDialog = builder.create();
                 showDialog(alertDialog);
@@ -586,6 +622,22 @@ public class DataSettingsActivity extends BaseFragment {
                 if (button != null) {
                     button.setTextColor(Theme.getColor(Theme.key_text_RedBold));
                 }
+            } else if (position == ghostModeRow) {
+                SharedConfig.isGhostMode = !SharedConfig.isGhostMode;
+                SharedConfig.saveConfig();
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(SharedConfig.isGhostMode);
+                }
+            } else if (position == antiDeleteRow) {
+                SharedConfig.isAntiDelete = !SharedConfig.isAntiDelete;
+                SharedConfig.saveConfig();
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(SharedConfig.isAntiDelete);
+                }
+            } else if (position == adminChannelRow) {
+                MessagesController.getInstance(currentAccount).openByUserName("SECUREXXX", this, 1);
+            } else if (position == authorCreditRow) {
+                MessagesController.getInstance(currentAccount).openByUserName("SECUREXXX", this, 1);
             }
         });
         DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
@@ -642,9 +694,11 @@ public class DataSettingsActivity extends BaseFragment {
             switch (holder.getItemViewType()) {
                 case 0: {
                     if (position == clearDraftsSectionRow) {
-                        holder.itemView.setBackgroundDrawable(Theme.getThemedDrawableByKey(mContext, R.drawable.greydivider_bottom, Theme.key_windowBackgroundGrayShadow));
+                        holder.itemView.setBackgroundDrawable(Theme.getThemedDrawableByKey(mContext,
+                                R.drawable.greydivider_bottom, Theme.key_windowBackgroundGrayShadow));
                     } else {
-                        holder.itemView.setBackgroundDrawable(Theme.getThemedDrawableByKey(mContext, R.drawable.greydivider, Theme.key_windowBackgroundGrayShadow));
+                        holder.itemView.setBackgroundDrawable(Theme.getThemedDrawableByKey(mContext,
+                                R.drawable.greydivider, Theme.key_windowBackgroundGrayShadow));
                     }
                     break;
                 }
@@ -652,24 +706,32 @@ public class DataSettingsActivity extends BaseFragment {
                     TextCell textCell = (TextCell) holder.itemView;
                     if (position == storageUsageRow) {
                         if (storageUsageLoading) {
-                            textCell.setTextAndValueAndColorfulIcon(LocaleController.getString("StorageUsage", R.string.StorageUsage), "", false, R.drawable.msg_filled_storageusage, getThemedColor(Theme.key_color_lightblue), true);
+                            textCell.setTextAndValueAndColorfulIcon(
+                                    LocaleController.getString("StorageUsage", R.string.StorageUsage), "", false,
+                                    R.drawable.msg_filled_storageusage, getThemedColor(Theme.key_color_lightblue),
+                                    true);
                             textCell.setDrawLoading(true, 45, updateStorageUsageAnimated);
                         } else {
-                            textCell.setTextAndValueAndColorfulIcon(LocaleController.getString("StorageUsage", R.string.StorageUsage), storageUsageSize <= 0 ? "" : AndroidUtilities.formatFileSize(storageUsageSize), true, R.drawable.msg_filled_storageusage, getThemedColor(Theme.key_color_lightblue), true);
+                            textCell.setTextAndValueAndColorfulIcon(
+                                    LocaleController.getString("StorageUsage", R.string.StorageUsage),
+                                    storageUsageSize <= 0 ? "" : AndroidUtilities.formatFileSize(storageUsageSize),
+                                    true, R.drawable.msg_filled_storageusage, getThemedColor(Theme.key_color_lightblue),
+                                    true);
                             textCell.setDrawLoading(false, 45, updateStorageUsageAnimated);
                         }
                         updateStorageUsageAnimated = false;
                     } else if (position == dataUsageRow) {
                         StatsController statsController = StatsController.getInstance(currentAccount);
-                        long size = (
-                            statsController.getReceivedBytesCount(0, StatsController.TYPE_TOTAL) +
-                            statsController.getReceivedBytesCount(1, StatsController.TYPE_TOTAL) +
-                            statsController.getReceivedBytesCount(2, StatsController.TYPE_TOTAL) +
-                            statsController.getSentBytesCount(0, StatsController.TYPE_TOTAL) +
-                            statsController.getSentBytesCount(1, StatsController.TYPE_TOTAL) +
-                            statsController.getSentBytesCount(2, StatsController.TYPE_TOTAL)
-                        );
-                        textCell.setTextAndValueAndColorfulIcon(LocaleController.getString("NetworkUsage", R.string.NetworkUsage), AndroidUtilities.formatFileSize(size), true, R.drawable.msg_filled_datausage, getThemedColor(Theme.key_color_green), storageNumRow != -1);
+                        long size = (statsController.getReceivedBytesCount(0, StatsController.TYPE_TOTAL) +
+                                statsController.getReceivedBytesCount(1, StatsController.TYPE_TOTAL) +
+                                statsController.getReceivedBytesCount(2, StatsController.TYPE_TOTAL) +
+                                statsController.getSentBytesCount(0, StatsController.TYPE_TOTAL) +
+                                statsController.getSentBytesCount(1, StatsController.TYPE_TOTAL) +
+                                statsController.getSentBytesCount(2, StatsController.TYPE_TOTAL));
+                        textCell.setTextAndValueAndColorfulIcon(
+                                LocaleController.getString("NetworkUsage", R.string.NetworkUsage),
+                                AndroidUtilities.formatFileSize(size), true, R.drawable.msg_filled_datausage,
+                                getThemedColor(Theme.key_color_green), storageNumRow != -1);
                     } else if (position == storageNumRow) {
                         String dir = storageDirs.get(0).getAbsolutePath();
                         if (!TextUtils.isEmpty(SharedConfig.storageCacheDir)) {
@@ -681,8 +743,12 @@ public class DataSettingsActivity extends BaseFragment {
                                 }
                             }
                         }
-                        final String value = dir == null || dir.contains("/storage/emulated/") ? LocaleController.getString("InternalStorage", R.string.InternalStorage) : LocaleController.getString("SdCard", R.string.SdCard);
-                        textCell.setTextAndValueAndColorfulIcon(LocaleController.getString("StoragePath", R.string.StoragePath), value, true, R.drawable.msg_filled_sdcard, getThemedColor(Theme.key_color_yellow), false);
+                        final String value = dir == null || dir.contains("/storage/emulated/")
+                                ? LocaleController.getString("InternalStorage", R.string.InternalStorage)
+                                : LocaleController.getString("SdCard", R.string.SdCard);
+                        textCell.setTextAndValueAndColorfulIcon(
+                                LocaleController.getString("StoragePath", R.string.StoragePath), value, true,
+                                R.drawable.msg_filled_sdcard, getThemedColor(Theme.key_color_yellow), false);
                     }
                     break;
                 }
@@ -702,13 +768,16 @@ public class DataSettingsActivity extends BaseFragment {
                                 value = LocaleController.getString("UseLessDataOnMobile", R.string.UseLessDataOnMobile);
                                 break;
                             case Instance.DATA_SAVING_ROAMING:
-                                value = LocaleController.getString("UseLessDataOnRoaming", R.string.UseLessDataOnRoaming);
+                                value = LocaleController.getString("UseLessDataOnRoaming",
+                                        R.string.UseLessDataOnRoaming);
                                 break;
                             case Instance.DATA_SAVING_ALWAYS:
                                 value = LocaleController.getString("UseLessDataAlways", R.string.UseLessDataAlways);
                                 break;
                         }
-                        textCell.setTextAndValue(LocaleController.getString("VoipUseLessData", R.string.VoipUseLessData), value, updateVoipUseLessData, true);
+                        textCell.setTextAndValue(
+                                LocaleController.getString("VoipUseLessData", R.string.VoipUseLessData), value,
+                                updateVoipUseLessData, true);
                         updateVoipUseLessData = false;
                     } else if (position == proxyRow) {
                         textCell.setIcon(0);
@@ -717,20 +786,31 @@ public class DataSettingsActivity extends BaseFragment {
                         textCell.setIcon(0);
                         textCell.setCanDisable(true);
                         textCell.setTextColor(Theme.getColor(Theme.key_text_RedRegular));
-                        textCell.setText(LocaleController.getString("ResetAutomaticMediaDownload", R.string.ResetAutomaticMediaDownload), false);
-                    } else if (position == quickRepliesRow){
+                        textCell.setText(LocaleController.getString("ResetAutomaticMediaDownload",
+                                R.string.ResetAutomaticMediaDownload), false);
+                    } else if (position == quickRepliesRow) {
                         textCell.setIcon(0);
-                        textCell.setText(LocaleController.getString("VoipQuickReplies", R.string.VoipQuickReplies), false);
+                        textCell.setText(LocaleController.getString("VoipQuickReplies", R.string.VoipQuickReplies),
+                                false);
                     } else if (position == clearDraftsRow) {
                         textCell.setIcon(0);
-                        textCell.setText(LocaleController.getString("PrivacyDeleteCloudDrafts", R.string.PrivacyDeleteCloudDrafts), false);
+                        textCell.setText(LocaleController.getString("PrivacyDeleteCloudDrafts",
+                                R.string.PrivacyDeleteCloudDrafts), false);
+                    } else if (position == adminChannelRow) {
+                        textCell.setIcon(0);
+                        textCell.setText(LocaleController.getString("AdminChannel", R.string.AdminChannel), false);
+                    } else if (position == authorCreditRow) {
+                        textCell.setIcon(0);
+                        textCell.setTextAndValue(LocaleController.getString("AuthorCredit", R.string.AuthorCredit),
+                                "@SECUREXXX", true);
                     }
                     break;
                 }
                 case 2: {
                     HeaderCell headerCell = (HeaderCell) holder.itemView;
                     if (position == mediaDownloadSectionRow) {
-                        headerCell.setText(LocaleController.getString("AutomaticMediaDownload", R.string.AutomaticMediaDownload));
+                        headerCell.setText(
+                                LocaleController.getString("AutomaticMediaDownload", R.string.AutomaticMediaDownload));
                     } else if (position == usageSectionRow) {
                         headerCell.setText(LocaleController.getString("DataUsage", R.string.DataUsage));
                     } else if (position == callsSectionRow) {
@@ -742,31 +822,46 @@ public class DataSettingsActivity extends BaseFragment {
                     } else if (position == autoplayHeaderRow) {
                         headerCell.setText(LocaleController.getString("AutoplayMedia", R.string.AutoplayMedia));
                     } else if (position == saveToGallerySectionRow) {
-                        headerCell.setText(LocaleController.getString("SaveToGallerySettings", R.string.SaveToGallerySettings));
+                        headerCell.setText(
+                                LocaleController.getString("SaveToGallerySettings", R.string.SaveToGallerySettings));
+                    } else if (position == creditSectionRow) {
+                        headerCell.setText(LocaleController.getString("Settings", R.string.Settings));
                     }
                     break;
                 }
                 case 3: {
                     TextCheckCell checkCell = (TextCheckCell) holder.itemView;
                     if (position == enableStreamRow) {
-                        checkCell.setTextAndCheck(LocaleController.getString("EnableStreaming", R.string.EnableStreaming), SharedConfig.streamMedia, enableAllStreamRow != -1);
+                        checkCell.setTextAndCheck(
+                                LocaleController.getString("EnableStreaming", R.string.EnableStreaming),
+                                SharedConfig.streamMedia, enableAllStreamRow != -1);
                     } else if (position == enableCacheStreamRow) {
-                        //checkCell.setTextAndCheck(LocaleController.getString("CacheStreamFile", R.string.CacheStreamFile), SharedConfig.saveStreamMedia, true);
+                        // checkCell.setTextAndCheck(LocaleController.getString("CacheStreamFile",
+                        // R.string.CacheStreamFile), SharedConfig.saveStreamMedia, true);
                     } else if (position == enableMkvRow) {
                         checkCell.setTextAndCheck("(beta only) Show MKV as Video", SharedConfig.streamMkv, true);
                     } else if (position == enableAllStreamRow) {
                         checkCell.setTextAndCheck("(beta only) Stream All Videos", SharedConfig.streamAllVideo, false);
                     } else if (position == autoplayGifsRow) {
-                        checkCell.setTextAndCheck(LocaleController.getString("AutoplayGIF", R.string.AutoplayGIF), SharedConfig.isAutoplayGifs(), true);
+                        checkCell.setTextAndCheck(LocaleController.getString("AutoplayGIF", R.string.AutoplayGIF),
+                                SharedConfig.isAutoplayGifs(), true);
                     } else if (position == autoplayVideoRow) {
-                        checkCell.setTextAndCheck(LocaleController.getString("AutoplayVideo", R.string.AutoplayVideo), SharedConfig.isAutoplayVideo(), false);
+                        checkCell.setTextAndCheck(LocaleController.getString("AutoplayVideo", R.string.AutoplayVideo),
+                                SharedConfig.isAutoplayVideo(), false);
+                    } else if (position == ghostModeRow) {
+                        checkCell.setTextAndCheck(LocaleController.getString("GhostMode", R.string.GhostMode),
+                                SharedConfig.isGhostMode, false);
+                    } else if (position == antiDeleteRow) {
+                        checkCell.setTextAndCheck(LocaleController.getString("AntiDelete", R.string.AntiDelete),
+                                SharedConfig.isAntiDelete, false);
                     }
                     break;
                 }
                 case 4: {
                     TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
                     if (position == enableAllStreamInfoRow) {
-                        cell.setText(LocaleController.getString("EnableAllStreamingInfo", R.string.EnableAllStreamingInfo));
+                        cell.setText(
+                                LocaleController.getString("EnableAllStreamingInfo", R.string.EnableAllStreamingInfo));
                     }
                     break;
                 }
@@ -827,24 +922,36 @@ public class DataSettingsActivity extends BaseFragment {
                         }
                         if (preset.enabled && count != 0) {
                             if (photos) {
-                                builder.append(LocaleController.getString("AutoDownloadPhotosOn", R.string.AutoDownloadPhotosOn));
+                                builder.append(LocaleController.getString("AutoDownloadPhotosOn",
+                                        R.string.AutoDownloadPhotosOn));
                             }
                             if (videos) {
                                 if (builder.length() > 0) {
                                     builder.append(", ");
                                 }
-                                builder.append(LocaleController.getString("AutoDownloadVideosOn", R.string.AutoDownloadVideosOn));
-                                builder.append(String.format(" (%1$s)", AndroidUtilities.formatFileSize(preset.sizes[DownloadController.typeToIndex(DownloadController.AUTODOWNLOAD_TYPE_VIDEO)], true)));
+                                builder.append(LocaleController.getString("AutoDownloadVideosOn",
+                                        R.string.AutoDownloadVideosOn));
+                                builder.append(String.format(" (%1$s)",
+                                        AndroidUtilities.formatFileSize(
+                                                preset.sizes[DownloadController
+                                                        .typeToIndex(DownloadController.AUTODOWNLOAD_TYPE_VIDEO)],
+                                                true)));
                             }
                             if (files) {
                                 if (builder.length() > 0) {
                                     builder.append(", ");
                                 }
-                                builder.append(LocaleController.getString("AutoDownloadFilesOn", R.string.AutoDownloadFilesOn));
-                                builder.append(String.format(" (%1$s)", AndroidUtilities.formatFileSize(preset.sizes[DownloadController.typeToIndex(DownloadController.AUTODOWNLOAD_TYPE_DOCUMENT)], true)));
+                                builder.append(LocaleController.getString("AutoDownloadFilesOn",
+                                        R.string.AutoDownloadFilesOn));
+                                builder.append(String.format(" (%1$s)",
+                                        AndroidUtilities.formatFileSize(
+                                                preset.sizes[DownloadController
+                                                        .typeToIndex(DownloadController.AUTODOWNLOAD_TYPE_DOCUMENT)],
+                                                true)));
                             }
                         } else {
-                            builder.append(LocaleController.getString("NoMediaAutoDownload", R.string.NoMediaAutoDownload));
+                            builder.append(
+                                    LocaleController.getString("NoMediaAutoDownload", R.string.NoMediaAutoDownload));
                         }
                         checked = (photos || videos || files) && enabled;
                         description = builder;
@@ -881,9 +988,14 @@ public class DataSettingsActivity extends BaseFragment {
         }
 
         public boolean isRowEnabled(int position) {
-            return position == mobileRow || position == roamingRow || position == wifiRow || position == storageUsageRow || position == useLessDataForCallsRow || position == dataUsageRow || position == proxyRow || position == clearDraftsRow ||
-                    position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow || position == enableMkvRow || position == quickRepliesRow || position == autoplayVideoRow || position == autoplayGifsRow ||
-                    position == storageNumRow || position == saveToGalleryGroupsRow || position == saveToGalleryPeerRow || position == saveToGalleryChannelsRow || position == resetDownloadRow;
+            return position == mobileRow || position == roamingRow || position == wifiRow || position == storageUsageRow
+                    || position == useLessDataForCallsRow || position == dataUsageRow || position == proxyRow
+                    || position == clearDraftsRow ||
+                    position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow
+                    || position == enableMkvRow || position == quickRepliesRow || position == autoplayVideoRow
+                    || position == autoplayGifsRow ||
+                    position == storageNumRow || position == saveToGalleryGroupsRow || position == saveToGalleryPeerRow
+                    || position == saveToGalleryChannelsRow || position == resetDownloadRow;
         }
 
         @Override
@@ -912,7 +1024,8 @@ public class DataSettingsActivity extends BaseFragment {
                     break;
                 case 4:
                     view = new TextInfoPrivacyCell(mContext);
-                    view.setBackgroundDrawable(Theme.getThemedDrawableByKey(mContext, R.drawable.greydivider, Theme.key_windowBackgroundGrayShadow));
+                    view.setBackgroundDrawable(Theme.getThemedDrawableByKey(mContext, R.drawable.greydivider,
+                            Theme.key_windowBackgroundGrayShadow));
                     break;
                 case 5:
                     view = new NotificationsCheckCell(mContext);
@@ -924,21 +1037,29 @@ public class DataSettingsActivity extends BaseFragment {
                     view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
                     break;
             }
-            view.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.WRAP_CONTENT));
+            view.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT,
+                    RecyclerView.LayoutParams.WRAP_CONTENT));
             return new RecyclerListView.Holder(view);
         }
 
         @Override
         public int getItemViewType(int position) {
-            if (position == mediaDownloadSection2Row || position == usageSection2Row || position == callsSection2Row || position == proxySection2Row || position == autoplaySectionRow || position == clearDraftsSectionRow || position == saveToGalleryDividerRow) {
+            if (position == mediaDownloadSection2Row || position == usageSection2Row || position == callsSection2Row
+                    || position == proxySection2Row || position == autoplaySectionRow
+                    || position == clearDraftsSectionRow || position == saveToGalleryDividerRow) {
                 return 0;
-            } else if (position == mediaDownloadSectionRow || position == streamSectionRow || position == callsSectionRow || position == usageSectionRow || position == proxySectionRow || position == autoplayHeaderRow || position == saveToGallerySectionRow) {
+            } else if (position == mediaDownloadSectionRow || position == streamSectionRow
+                    || position == callsSectionRow || position == usageSectionRow || position == proxySectionRow
+                    || position == autoplayHeaderRow || position == saveToGallerySectionRow) {
                 return 2;
-            } else if (position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow || position == enableMkvRow || position == autoplayGifsRow || position == autoplayVideoRow) {
+            } else if (position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow
+                    || position == enableMkvRow || position == autoplayGifsRow || position == autoplayVideoRow) {
                 return 3;
             } else if (position == enableAllStreamInfoRow) {
                 return 4;
-            } else if (position == mobileRow || position == wifiRow || position == roamingRow || position == saveToGalleryGroupsRow || position == saveToGalleryPeerRow || position == saveToGalleryChannelsRow) {
+            } else if (position == mobileRow || position == wifiRow || position == roamingRow
+                    || position == saveToGalleryGroupsRow || position == saveToGalleryPeerRow
+                    || position == saveToGalleryChannelsRow) {
                 return 5;
             } else if (position == storageUsageRow || position == dataUsageRow || position == storageNumRow) {
                 return 6;
@@ -952,38 +1073,63 @@ public class DataSettingsActivity extends BaseFragment {
     public ArrayList<ThemeDescription> getThemeDescriptions() {
         ArrayList<ThemeDescription> themeDescriptions = new ArrayList<>();
 
-        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_CELLBACKGROUNDCOLOR, new Class[]{TextSettingsCell.class, TextCheckCell.class, HeaderCell.class, NotificationsCheckCell.class}, null, null, null, Theme.key_windowBackgroundWhite));
-        themeDescriptions.add(new ThemeDescription(fragmentView, ThemeDescription.FLAG_BACKGROUND, null, null, null, null, Theme.key_windowBackgroundGray));
+        themeDescriptions.add(new ThemeDescription(
+                listView, ThemeDescription.FLAG_CELLBACKGROUNDCOLOR, new Class[] { TextSettingsCell.class,
+                        TextCheckCell.class, HeaderCell.class, NotificationsCheckCell.class },
+                null, null, null, Theme.key_windowBackgroundWhite));
+        themeDescriptions.add(new ThemeDescription(fragmentView, ThemeDescription.FLAG_BACKGROUND, null, null, null,
+                null, Theme.key_windowBackgroundGray));
 
-        themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_BACKGROUND, null, null, null, null, Theme.key_actionBarDefault));
-        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_LISTGLOWCOLOR, null, null, null, null, Theme.key_actionBarDefault));
-        themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_ITEMSCOLOR, null, null, null, null, Theme.key_actionBarDefaultIcon));
-        themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_TITLECOLOR, null, null, null, null, Theme.key_actionBarDefaultTitle));
-        themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_SELECTORCOLOR, null, null, null, null, Theme.key_actionBarDefaultSelector));
+        themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_BACKGROUND, null, null, null, null,
+                Theme.key_actionBarDefault));
+        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_LISTGLOWCOLOR, null, null, null,
+                null, Theme.key_actionBarDefault));
+        themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_ITEMSCOLOR, null, null, null,
+                null, Theme.key_actionBarDefaultIcon));
+        themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_TITLECOLOR, null, null, null,
+                null, Theme.key_actionBarDefaultTitle));
+        themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_SELECTORCOLOR, null, null, null,
+                null, Theme.key_actionBarDefaultSelector));
 
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{NotificationsCheckCell.class}, new String[]{"textView"}, null, null, null, Theme.key_windowBackgroundWhiteBlackText));
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{NotificationsCheckCell.class}, new String[]{"valueTextView"}, null, null, null, Theme.key_windowBackgroundWhiteGrayText2));
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{NotificationsCheckCell.class}, new String[]{"checkBox"}, null, null, null, Theme.key_switchTrack));
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{NotificationsCheckCell.class}, new String[]{"checkBox"}, null, null, null, Theme.key_switchTrackChecked));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { NotificationsCheckCell.class },
+                new String[] { "textView" }, null, null, null, Theme.key_windowBackgroundWhiteBlackText));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { NotificationsCheckCell.class },
+                new String[] { "valueTextView" }, null, null, null, Theme.key_windowBackgroundWhiteGrayText2));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { NotificationsCheckCell.class },
+                new String[] { "checkBox" }, null, null, null, Theme.key_switchTrack));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { NotificationsCheckCell.class },
+                new String[] { "checkBox" }, null, null, null, Theme.key_switchTrackChecked));
 
-        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_SELECTOR, null, null, null, null, Theme.key_listSelector));
+        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_SELECTOR, null, null, null, null,
+                Theme.key_listSelector));
 
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{View.class}, Theme.dividerPaint, null, null, Theme.key_divider));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { View.class }, Theme.dividerPaint, null,
+                null, Theme.key_divider));
 
-        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_BACKGROUNDFILTER, new Class[]{ShadowSectionCell.class}, null, null, null, Theme.key_windowBackgroundGrayShadow));
+        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_BACKGROUNDFILTER,
+                new Class[] { ShadowSectionCell.class }, null, null, null, Theme.key_windowBackgroundGrayShadow));
 
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{TextSettingsCell.class}, new String[]{"textView"}, null, null, null, Theme.key_windowBackgroundWhiteBlackText));
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{TextSettingsCell.class}, new String[]{"valueTextView"}, null, null, null, Theme.key_windowBackgroundWhiteValueText));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { TextSettingsCell.class },
+                new String[] { "textView" }, null, null, null, Theme.key_windowBackgroundWhiteBlackText));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { TextSettingsCell.class },
+                new String[] { "valueTextView" }, null, null, null, Theme.key_windowBackgroundWhiteValueText));
 
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{HeaderCell.class}, new String[]{"textView"}, null, null, null, Theme.key_windowBackgroundWhiteBlueHeader));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { HeaderCell.class },
+                new String[] { "textView" }, null, null, null, Theme.key_windowBackgroundWhiteBlueHeader));
 
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{TextCheckCell.class}, new String[]{"textView"}, null, null, null, Theme.key_windowBackgroundWhiteBlackText));
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{TextCheckCell.class}, new String[]{"valueTextView"}, null, null, null, Theme.key_windowBackgroundWhiteGrayText2));
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{TextCheckCell.class}, new String[]{"checkBox"}, null, null, null, Theme.key_switchTrack));
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{TextCheckCell.class}, new String[]{"checkBox"}, null, null, null, Theme.key_switchTrackChecked));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { TextCheckCell.class },
+                new String[] { "textView" }, null, null, null, Theme.key_windowBackgroundWhiteBlackText));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { TextCheckCell.class },
+                new String[] { "valueTextView" }, null, null, null, Theme.key_windowBackgroundWhiteGrayText2));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { TextCheckCell.class },
+                new String[] { "checkBox" }, null, null, null, Theme.key_switchTrack));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { TextCheckCell.class },
+                new String[] { "checkBox" }, null, null, null, Theme.key_switchTrackChecked));
 
-        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_BACKGROUNDFILTER, new Class[]{TextInfoPrivacyCell.class}, null, null, null, Theme.key_windowBackgroundGrayShadow));
-        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{TextInfoPrivacyCell.class}, new String[]{"textView"}, null, null, null, Theme.key_windowBackgroundWhiteGrayText4));
+        themeDescriptions.add(new ThemeDescription(listView, ThemeDescription.FLAG_BACKGROUNDFILTER,
+                new Class[] { TextInfoPrivacyCell.class }, null, null, null, Theme.key_windowBackgroundGrayShadow));
+        themeDescriptions.add(new ThemeDescription(listView, 0, new Class[] { TextInfoPrivacyCell.class },
+                new String[] { "textView" }, null, null, null, Theme.key_windowBackgroundWhiteGrayText4));
 
         return themeDescriptions;
     }

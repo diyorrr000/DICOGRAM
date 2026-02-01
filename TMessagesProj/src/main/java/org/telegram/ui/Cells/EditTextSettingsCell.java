@@ -26,7 +26,7 @@ import org.telegram.ui.Components.LayoutHelper;
 
 import java.util.ArrayList;
 
-import com.exteragram.messenger.ExteraConfig;
+import com.DICOGRAM.messenger.ExteraConfig;
 
 public class EditTextSettingsCell extends FrameLayout {
 

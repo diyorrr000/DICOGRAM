@@ -84,7 +84,7 @@ android {
 
         // Obtain your own keys at: https://core.telegram.org/api/obtaining_api_id
         buildConfigField 'int', 'APP_ID', localProperties.getProperty("APP_ID")
-        buildConfigField 'String', 'APP_HASH', localProperties.getProperty("APP_HASH")
+        buildConfigField 'String', 'APP_HASH', '"' + localProperties.getProperty("APP_HASH") + '"'
 
         // Google Console: https://console.cloud.google.com/google/maps-apis/credentials
         resValue 'string', 'MAPS_V2_API', localProperties.getProperty("MAPS_V2_API")
@@ -133,7 +133,7 @@ android {
         debug {
             debuggable false
             jniDebuggable false
-            signingConfig signingConfigs.release
+            // signingConfig signingConfigs.release
             minifyEnabled true
             shrinkResources true
             multiDexEnabled true
@@ -179,7 +179,7 @@ android {
             ext.abiVersionCode = 6
         }
         afat {
-            ndk.abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+            ndk.abiFilters "arm64-v8a"
             sourceSets.release.manifest.srcFile 'config/release/AndroidManifest.xml'
             ext.abiVersionCode = 9
         }
@@ -197,15 +197,15 @@ android {
             def formattedDate = date.format('ddMMyyyy')
             def abi = abis.get(variant.productFlavors.get(0).abiVersionCode)
 
-            outputFileName = "exteraGram-${buildType}${abi}-${formattedDate}.apk"
+            outputFileName = "DICOGRAM-${buildType}${abi}-${formattedDate}.apk"
             output.versionCodeOverride = defaultConfig.versionCode * (isPmBuild == "true" ? 100 : 10) + variant.productFlavors.get(0).abiVersionCode
         }
     }
 
-    variantFilter { variant ->
-        def names = variant.flavors*.name
-        setIgnore(variant.buildType.name != "debug" && names.contains("beta") || variant.buildType.name != "release" && !names.contains("beta"))
-    }
+//    variantFilter { variant ->
+//        def names = variant.flavors*.name
+//        setIgnore(variant.buildType.name != "debug" && names.contains("beta") || variant.buildType.name != "release" && !names.contains("beta"))
+//    }
 
     bundle.language.enableSplit false
     dependenciesInfo.includeInApk false

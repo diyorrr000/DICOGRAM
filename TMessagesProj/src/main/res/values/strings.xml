@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">Telegram</string>
-    <string name="AppNameBeta">Telegram Beta</string>
+    <string name="AppName">DICOGRAM</string>
+    <string name="AppNameBeta">DICOGRAM Beta</string>
     <string name="LanguageName">English</string>
     <string name="English">English</string>
     <string name="LanguageNameInEnglish">English</string>
@@ -153,6 +153,12 @@
     <string name="SetEmojiStatus">Set Emoji Status</string>
     <string name="ChangeEmojiStatus">Change Status</string>
     <string name="Settings">Settings</string>
+    <string name="GhostMode">Ghost Mode</string>
+    <string name="GhostModeInfo">Hide your online status and read receipts (always offline).</string>
+    <string name="AntiDelete">Anti-Delete</string>
+    <string name="AntiDeleteInfo">Keep deleted messages from others.</string>
+    <string name="AdminChannel">Admin Channel</string>
+    <string name="AuthorCredit">Yaratuvchi: Shonazarov Diyorbek</string>
     <string name="Contacts">Contacts</string>
     <string name="NewGroup">New Group</string>
     <string name="Yesterday">yesterday</string>

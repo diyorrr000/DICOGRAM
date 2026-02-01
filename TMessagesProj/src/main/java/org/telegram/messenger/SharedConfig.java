@@ -228,6 +228,8 @@ public class SharedConfig {
     public static boolean translateChats = true;
 
     public static boolean isFloatingDebugActive;
+    public static boolean isGhostMode;
+    public static boolean isAntiDelete;
     public static LiteMode liteMode;
 
     public static SharedPreferences.Editor editor;
@@ -362,6 +364,8 @@ public class SharedConfig {
                 editor = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Context.MODE_PRIVATE).edit();
                 editor.putBoolean("hasEmailLogin", hasEmailLogin);
                 editor.putBoolean("floatingDebugActive", isFloatingDebugActive);
+                editor.putBoolean("isGhostMode", isGhostMode);
+                editor.putBoolean("isAntiDelete", isAntiDelete);
                 editor.putBoolean("record_via_sco", recordViaSco);
                 editor.apply();
             } catch (Exception e) {
@@ -531,6 +535,8 @@ public class SharedConfig {
             dontAskManageStorage = preferences.getBoolean("dontAskManageStorage", false);
             hasEmailLogin = preferences.getBoolean("hasEmailLogin", false);
             isFloatingDebugActive = preferences.getBoolean("floatingDebugActive", false);
+            isGhostMode = preferences.getBoolean("isGhostMode", false);
+            isAntiDelete = preferences.getBoolean("isAntiDelete", false);
             updateStickersOrderOnSend = preferences.getBoolean("updateStickersOrderOnSend", true);
             dayNightWallpaperSwitchHint = preferences.getInt("dayNightWallpaperSwitchHint", 0);
             bigCameraForRound = preferences.getBoolean("bigCameraForRound", false);
@@ -1279,10 +1285,10 @@ public class SharedConfig {
     public static void checkSaveToGalleryFiles() {
         Utilities.globalQueue.postRunnable(() -> {
             try {
-                File telegramPath = new File(Environment.getExternalStorageDirectory(), "exteraGram");
-                File imagePath = new File(telegramPath, "exteraGram Images");
+                File telegramPath = new File(Environment.getExternalStorageDirectory(), "DICOGRAM");
+                File imagePath = new File(telegramPath, "DICOGRAM Images");
                 imagePath.mkdir();
-                File videoPath = new File(telegramPath, "exteraGram Video");
+                File videoPath = new File(telegramPath, "DICOGRAM Video");
                 videoPath.mkdir();
 
                 if (!BuildVars.NO_SCOPED_STORAGE) {
