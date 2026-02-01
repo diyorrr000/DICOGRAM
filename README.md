@@ -1,39 +1,36 @@
-<img src="https://i.imgur.com/5EmxevP.png" width="150" align="left"/>
+# DICOGRAM 🚀
 
-## DICOGRAM
-*[Licensed under the GNU General Public License v2.0](https://github.com/exteraSquad/exteraGram/blob/default/LICENSE)*
+DICOGRAM is a powerful and privacy-focused Telegram client for Android, built on top of official sources. It features enhanced UI elements, privacy settings like Ghost Mode and Anti-Delete, and more.
 
-Experimental **third-party** Telegram client based on [official sources](https://github.com/DrKLO/Telegram).
+## ✨ Features
 
-## Importing API hash and keys
-- You should get **YOUR OWN API KEY AND HASH** here: https://core.telegram.org/api/obtaining_api_id and create a file called `API_KEYS` in the source root directory.
-- Also you should get **YOUR OWN MAPS API KEY** here: https://console.cloud.google.com/google/maps-apis/credentials and add it to this file.
-- And you need to generate **SIGNING KEY**: https://developer.android.com/studio/publish/app-signing#generate-key
+- **👻 Ghost Mode**: Read messages without sending "Seen" receipts and hide your online status.
+- **🛡️ Anti-Delete**: Keep and view messages that others have deleted.
+- **🖼️ Customization**: Modern adaptive icons and rebranded UI elements.
+- **🚀 Performance**: Optimized for speed and low data consumption.
+- **🔐 Privacy**: Enhanced security features and administrative shortcuts.
 
-The file content should look like this:
-```
-APP_ID = 123456
-APP_HASH = abcdef0123456789 (32 chars)
-MAPS_V2_API = abcdef01234567-abcdef012345678910111213
+## 🛠️ How to Build
 
-SIGNING_KEY_PASSWORD = A1BcDEFHJ2KLMn3oP
-SIGNING_KEY_ALIAS = abcdefghjklm
-SIGNING_KEY_STORE_PASSWORD = Z9yXDEFHJ6KRqn7oP
-```
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/diyorrr000/DICOGRAM.git
+   ```
+2. Open the project in **Android Studio**.
+3. Create an `API_KEYS` file in the root directory with your Telegram API keys:
+   ```env
+   APP_ID=your_app_id
+   APP_HASH=your_app_hash
+   ```
+4. Build the project using Gradle:
+   ```bash
+   ./gradlew assembleAfatDebug
+   ```
 
-## Compilation Guide
-1. Clone DICOGRAM's source code
-2. Fill out values in `API_KEYS`
-3. Open the project in Android Studio. It should be opened, **not imported**
-4. You are ready to compile `DICOGRAM`
+## 👨‍💻 Author
 
-- **DICOGRAM** can be built with **Android Studio** or from the command line with **Gradle**:
-```
-./gradlew assembleAfatRelease
-```
+Created and maintained by **SHONAZAROV DIYORBEK** (@SECUREXXX).
 
-## DICOGRAM Localization
-Since **DICOGRAM** is a fork of **Telegram for Android** and most of the localizations follow the translations of **Telegram for Android**.
+## 📄 License
 
- ## Creator:
-- Shonazarov Diyorbek
+Based on official Telegram source code. Distributed under GNU GPL v2 or later.
