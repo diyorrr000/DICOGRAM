@@ -1,36 +1,36 @@
 # DICOGRAM 🚀
 
-DICOGRAM is a powerful and privacy-focused Telegram client for Android, built on top of official sources. It features enhanced UI elements, privacy settings like Ghost Mode and Anti-Delete, and more.
+DICOGRAM — bu Android uchun rasmiy Telegram manbalari asosida yaratilgan, kuchli va maxfiylikka yo'naltirilgan Telegram mijozidir. Unda Ghost Mode (Yashirin rejim), Anti-Delete (O'chirilgan xabarlarni saqlash) va boshqa ko'plab qulayliklar mavjud.
 
-## ✨ Features
+## ✨ Xususiyatlari
 
-- **👻 Ghost Mode**: Read messages without sending "Seen" receipts and hide your online status.
-- **🛡️ Anti-Delete**: Keep and view messages that others have deleted.
-- **🖼️ Customization**: Modern adaptive icons and rebranded UI elements.
-- **🚀 Performance**: Optimized for speed and low data consumption.
-- **🔐 Privacy**: Enhanced security features and administrative shortcuts.
+- **👻 Ghost Mode (Yashirin rejim)**: Xabarlarni o'qiganingizni bildirmaslik ("Seen" - ikki ptiçka bo'lmaydi) va onlayn holatingizni yashirish.
+- **🛡️ Anti-Delete**: Boshqalar o'chirib yuborgan xabarlarni saqlab qolish va ularni ko'rish imkoniyati.
+- **🖼️ Shaxsiy dizayn**: Zamonaviy adaptiv ikonka (logo) va to'liq yangilangan DICOGRAM brendi.
+- **🚀 Tezkorlik**: Ma'lumot iste'moli kamaytirilgan va ishlash tezligi oshirilgan.
+- **🔐 Maxfiylik**: Qo'shimcha xavfsizlik sozlamalari va admin xususiyatlari.
 
-## 🛠️ How to Build
+## 🛠️ Qanday yig'ish (Build qilish)
 
-1. Clone the repository:
+1. Repozitoriyani klon qiling:
    ```bash
    git clone https://github.com/diyorrr000/DICOGRAM.git
    ```
-2. Open the project in **Android Studio**.
-3. Create an `API_KEYS` file in the root directory with your Telegram API keys:
+2. Loyihani **Android Studio**-da oching.
+3. Asosiy papkada `API_KEYS` faylini yarating va Telegram API kalitlaringizni kiriting:
    ```env
-   APP_ID=your_app_id
-   APP_HASH=your_app_hash
+   APP_ID=sizning_app_id
+   APP_HASH=sizning_app_hash
    ```
-4. Build the project using Gradle:
+4. Gradle orqali loyihani yig'ing:
    ```bash
    ./gradlew assembleAfatDebug
    ```
 
-## 👨‍💻 Author
+## 👨‍💻 Muallif
 
-Created and maintained by **SHONAZAROV DIYORBEK** (@SECUREXXX).
+Yaratuvchi va asosiy tuzatuvchi: **SHONAZAROV DIYORBEK** (@SECUREXXX).
 
-## 📄 License
+## 📄 Litsenziya
 
-Based on official Telegram source code. Distributed under GNU GPL v2 or later.
+Rasmiy Telegram manba kodiga asoslangan. GNU GPL v2 yoki undan keyingi litsenziyalar asosida tarqatiladi.
